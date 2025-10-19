@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <h2 class="mb-3">Gestión de Recetas Médicas</h2>
+
+  <!-- Tabla de recetas -->
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>ID Cita</th>
+        <th>ID Medicamento</th>
+        <th>Dosis</th>
+        <th>Indicaciones</th>
+        <th>Fecha de Creación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let receta of recetas">
+        <td>{{ receta.id }}</td>
+        <td>{{ receta.citaId }}</td>
+        <td>{{ receta.medicamentoId }}</td>
+        <td>{{ receta.dosis }}</td>
+        <td>{{ receta.indicaciones || 'N/A' }}</td>
+        <td>{{ receta.fechaCreacionRegistro | date:'short' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Mensaje si no hay datos -->
+  <div *ngIf="recetas.length === 0" class="alert alert-info mt-3">
+    No hay recetas registradas actualmente.
+  </div>
+</div>

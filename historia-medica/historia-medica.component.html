@@ -1,0 +1,46 @@
+<div class="container mt-4">
+  <h2>Gestión de Historias Médicas</h2>
+
+  <div class="card p-3 mb-4">
+    <h5>Registrar nueva historia médica</h5>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <input
+          type="number"
+          class="form-control"
+          placeholder="ID del Paciente"
+          [(ngModel)]="nuevaHistoria.pacienteId"
+        />
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-success" (click)="crear()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-3">
+    <h5>Listado de historias médicas</h5>
+    <table class="table table-striped mt-3">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>ID Paciente</th>
+          <th>Fecha de Creación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let historia of historias">
+          <td>{{ historia.id }}</td>
+          <td>{{ historia.pacienteId }}</td>
+          <td>{{ historia.fechaCreacion | date: 'short' }}</td>
+          <td>
+            <button class="btn btn-danger btn-sm" (click)="eliminar(historia.id!)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

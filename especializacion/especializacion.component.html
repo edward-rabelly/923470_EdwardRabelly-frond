@@ -1,0 +1,35 @@
+<div class="formulario">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <input formControlName="nombre" placeholder="Nombre" required>
+    <input formControlName="codigo_especializacion" placeholder="Código" required>
+    <textarea formControlName="descripcion" placeholder="Descripción"></textarea>
+    <button type="submit">{{ editando ? 'Actualizar' : 'Crear' }}</button>
+    <button type="button" (click)="cancelar()">Cancelar</button>
+  </form>
+</div>
+
+<hr>
+
+<div class="lista">
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Código</th>
+        <th>Descripción</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let esp of especializaciones">
+        <td>{{ esp.nombre }}</td>
+        <td>{{ esp.codigo_especializacion }}</td>
+        <td>{{ esp.descripcion }}</td>
+        <td>
+          <button (click)="editar(esp)">Editar</button>
+          <button (click)="eliminar(esp.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

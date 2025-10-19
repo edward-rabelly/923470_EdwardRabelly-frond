@@ -1,0 +1,77 @@
+<div class="container mt-4">
+  <h2>Gestión de Medicamentos</h2>
+
+  <button class="btn btn-primary mb-3" (click)="abrirModal()">+ Nuevo Medicamento</button>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Presentación</th>
+        <th>Fecha Compra</th>
+        <th>Fecha Vence</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of medicamentos">
+        <td>{{ m.id }}</td>
+        <td>{{ m.nombre }}</td>
+        <td>{{ m.descripcion }}</td>
+        <td>{{ m.presentacion }}</td>
+        <td>{{ m.fecha_compra | date:'yyyy-MM-dd' }}</td>
+        <td>{{ m.fecha_vence | date:'yyyy-MM-dd' }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2" (click)="abrirModal(m)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(m.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal -->
+<div class="modal" [ngClass]="{'d-block': mostrarModal}" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">{{ editando ? 'Editar Medicamento' : 'Nuevo Medicamento' }}</h5>
+        <button type="button" class="btn-close" (click)="cerrarModal()"></button>
+      </div>
+
+      <div class="modal-body">
+        <form [formGroup]="form">
+          <div class="mb-3">
+            <label>Nombre</label>
+            <input type="text" class="form-control" formControlName="nombre" required>
+          </div>
+          <div class="mb-3">
+            <label>Descripción</label>
+            <textarea class="form-control" formControlName="descripcion"></textarea>
+          </div>
+          <div class="mb-3">
+            <label>Presentación</label>
+            <input type="text" class="form-control" formControlName="presentacion">
+          </div>
+          <div class="mb-3">
+            <label>Fecha de Compra</label>
+            <input type="date" class="form-control" formControlName="fecha_compra">
+          </div>
+          <div class="mb-3">
+            <label>Fecha de Vencimiento</label>
+            <input type="date" class="form-control" formControlName="fecha_vence">
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="cerrarModal()">Cancelar</button>
+        <button class="btn btn-success" (click)="guardar()">
+          {{ editando ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
